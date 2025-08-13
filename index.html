@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everqlo - Shop Now, Pay Later</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h1>Everqlo</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#cart" class="cart-icon"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Shop Now, Pay Later with Everqlo</h1>
+            <p>Get what you want today and pay in 4 easy installments with 0% interest</p>
+            <div class="bnpl-banner">
+                <div class="bnpl-info">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Split into 4 payments</span>
+                </div>
+                <div class="bnpl-info">
+                    <i class="fas fa-percent"></i>
+                    <span>0% Interest</span>
+                </div>
+                <div class="bnpl-info">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure & Safe</span>
+                </div>
+            </div>
+            <button class="cta-button" onclick="scrollToProducts()">Shop Now</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop" alt="Shopping Experience">
+        </div>
+    </section>
+
+    <!-- BNPL Explanation -->
+    <section class="bnpl-explanation">
+        <div class="container">
+            <h2>How Buy Now, Pay Later Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>Shop</h3>
+                    <p>Choose your favorite items and add them to cart</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>Select BNPL</h3>
+                    <p>Choose "Pay in 4" at checkout for instant approval</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>Pay Over Time</h3>
+                    <p>Pay 25% today, then 3 more payments every 2 weeks</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">4</div>
+                    <h3>Enjoy</h3>
+                    <p>Get your items immediately while paying comfortably</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card" data-product-id="1">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop" alt="Wireless Headphones">
+                    <div class="product-info">
+                        <h3>Wireless Headphones</h3>
+                        <div class="price">$199.99</div>
+                        <div class="bnpl-price">
+                            <i class="fas fa-credit-card"></i>
+                            <span>or 4 payments of $50.00</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(1, 'Wireless Headphones', 199.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="2">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop" alt="Smart Watch">
+                    <div class="product-info">
+                        <h3>Smart Watch</h3>
+                        <div class="price">$299.99</div>
+                        <div class="bnpl-price">
+                            <i class="fas fa-credit-card"></i>
+                            <span>or 4 payments of $75.00</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(2, 'Smart Watch', 299.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="3">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop" alt="Running Shoes">
+                    <div class="product-info">
+                        <h3>Running Shoes</h3>
+                        <div class="price">$149.99</div>
+                        <div class="bnpl-price">
+                            <i class="fas fa-credit-card"></i>
+                            <span>or 4 payments of $37.50</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(3, 'Running Shoes', 149.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="4">
+                    <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&h=300&fit=crop" alt="Designer Backpack">
+                    <div class="product-info">
+                        <h3>Designer Backpack</h3>
+                        <div class="price">$89.99</div>
+                        <div class="bnpl-price">
+                            <i class="fas fa-credit-card"></i>
+                            <span>or 4 payments of $22.50</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(4, 'Designer Backpack', 89.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="5">
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&h=300&fit=crop" alt="Sunglasses">
+                    <div class="product-info">
+                        <h3>Premium Sunglasses</h3>
+                        <div class="price">$179.99</div>
+                        <div class="bnpl-price">
+                            <i class="fas fa-credit-card"></i>
+                            <span>or 4 payments of $45.00</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(5, 'Premium Sunglasses', 179.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-product-id="6">
+                    <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=300&h=300&fit=crop" alt="Bluetooth Speaker">
+                    <div class="product-info">
+                        <h3>Bluetooth Speaker</h3>
+                        <div class="price">$129.99</div>
+                        <div class="bnpl-price">
+                            <i class="fas fa-credit-card"></i>
+                            <span>or 4 payments of $32.50</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(6, 'Bluetooth Speaker', 129.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items"></div>
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Subtotal: $<span id="cart-subtotal">0.00</span></span>
+                    </div>
+                    <div class="bnpl-total">
+                        <i class="fas fa-credit-card"></i>
+                        <span>or 4 payments of $<span id="bnpl-amount">0.00</span></span>
+                    </div>
+                </div>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="checkout-steps">
+                    <div class="step-indicator">
+                        <div class="step-item active" data-step="1">
+                            <span>1</span>
+                            <label>Shipping</label>
+                        </div>
+                        <div class="step-item" data-step="2">
+                            <span>2</span>
+                            <label>Payment</label>
+                        </div>
+                        <div class="step-item" data-step="3">
+                            <span>3</span>
+                            <label>Confirmation</label>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Shipping -->
+                    <div id="shipping-step" class="checkout-step active">
+                        <h3>Shipping Information</h3>
+                        <form>
+                            <div class="form-row">
+                                <input type="text" placeholder="First Name" required>
+                                <input type="text" placeholder="Last Name" required>
+                            </div>
+                            <input type="email" placeholder="Email Address" required>
+                            <input type="text" placeholder="Street Address" required>
+                            <div class="form-row">
+                                <input type="text" placeholder="City" required>
+                                <input type="text" placeholder="State" required>
+                                <input type="text" placeholder="ZIP Code" required>
+                            </div>
+                            <button type="button" onclick="nextStep(2)">Continue to Payment</button>
+                        </form>
+                    </div>
+
+                    <!-- Step 2: Payment -->
+                    <div id="payment-step" class="checkout-step">
+                        <h3>Payment Method</h3>
+                        <div class="payment-options">
+                            <div class="payment-option">
+                                <input type="radio" id="credit-card" name="payment" value="credit-card">
+                                <label for="credit-card">
+                                    <i class="fas fa-credit-card"></i>
+                                    Credit/Debit Card
+                                </label>
+                            </div>
+                            <div class="payment-option bnpl-option">
+                                <input type="radio" id="bnpl" name="payment" value="bnpl" checked>
+                                <label for="bnpl">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Pay in 4 installments - 0% interest
+                                    <span class="bnpl-breakdown">4 payments of $<span id="checkout-bnpl-amount">0.00</span></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="payment-details">
+                            <div id="bnpl-details" class="payment-form active">
+                                <h4>BNPL Payment Schedule</h4>
+                                <div class="payment-schedule">
+                                    <div class="payment-item">
+                                        <span>Today</span>
+                                        <span>$<span class="payment-amount">0.00</span></span>
+                                    </div>
+                                    <div class="payment-item">
+                                        <span>In 2 weeks</span>
+                                        <span>$<span class="payment-amount">0.00</span></span>
+                                    </div>
+                                    <div class="payment-item">
+                                        <span>In 4 weeks</span>
+                                        <span>$<span class="payment-amount">0.00</span></span>
+                                    </div>
+                                    <div class="payment-item">
+                                        <span>In 6 weeks</span>
+                                        <span>$<span class="payment-amount">0.00</span></span>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="processBNPL()">Continue with BNPL</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Confirmation -->
+                    <div id="confirmation-step" class="checkout-step">
+                        <div class="success-message">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Order Confirmed!</h3>
+                            <p>Thank you for your purchase. Your order has been processed successfully.</p>
+                            <div class="order-details">
+                                <p><strong>Order #:</strong> <span id="order-number"></span></p>
+                                <p><strong>Payment Method:</strong> BNPL - 4 installments</p>
+                                <p><strong>Next Payment:</strong> <span id="next-payment-date"></span></p>
+                            </div>
+                            <button onclick="closeCheckout()">Continue Shopping</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BNPL Modal (Simulates external BNPL provider) -->
+    <div id="bnpl-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>PayLater - BNPL Provider</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="bnpl-step-1" class="bnpl-step active">
+                    <h3>Create Your PayLater Account</h3>
+                    <form>
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="tel" placeholder="Phone Number" required>
+                        <input type="date" placeholder="Date of Birth" required>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I agree to the Terms & Conditions</label>
+                        </div>
+                        <button type="button" onclick="verifyPhone()">Continue</button>
+                    </form>
+                </div>
+
+                <div id="bnpl-step-2" class="bnpl-step">
+                    <h3>Verify Your Phone Number</h3>
+                    <p>We've sent a 6-digit code to your phone number.</p>
+                    <div class="verification-input">
+                        <input type="text" maxlength="1" class="code-input">
+                        <input type="text" maxlength="1" class="code-input">
+                        <input type="text" maxlength="1" class="code-input">
+                        <input type="text" maxlength="1" class="code-input">
+                        <input type="text" maxlength="1" class="code-input">
+                        <input type="text" maxlength="1" class="code-input">
+                    </div>
+                    <p class="help-text">Enter any 6 digits for this demo</p>
+                    <button type="button" onclick="verifyCode()">Verify Code</button>
+                    <button type="button" class="resend-btn" onclick="resendCode()">Resend Code</button>
+                </div>
+
+                <div id="bnpl-step-3" class="bnpl-step">
+                    <h3>Instant Approval!</h3>
+                    <div class="approval-message">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Congratulations! You're approved for PayLater.</p>
+                        <div class="approval-details">
+                            <p><strong>Credit Limit:</strong> $2,000</p>
+                            <p><strong>Your Purchase:</strong> $<span id="bnpl-purchase-amount">0.00</span></p>
+                            <p><strong>First Payment:</strong> $<span id="bnpl-first-payment">0.00</span> (Today)</p>
+                        </div>
+                        <button type="button" onclick="completeBNPL()">Complete Purchase</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Everqlo</h3>
+                    <p>Your trusted e-commerce destination with flexible payment options.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>BNPL Information</h4>
+                    <ul>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Payment Schedule</a></li>
+                        <li><a href="#">Manage Payments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Everqlo. All rights reserved. | BNPL services provided by PayLater</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

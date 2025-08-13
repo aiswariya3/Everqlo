@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everqlo BNPL User Journey Map</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .journey-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+        
+        .journey-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+        
+        .overview-item {
+            text-align: center;
+        }
+        
+        .overview-item h3 {
+            color: #6366f1;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .overview-item p {
+            color: #1f2937;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .journey-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .phase-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border-left: 6px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .phase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .phase-1 { border-left-color: #3b82f6; }
+        .phase-2 { border-left-color: #10b981; }
+        .phase-3 { border-left-color: #f59e0b; }
+        .phase-4 { border-left-color: #ec4899; }
+        .phase-5 { border-left-color: #8b5cf6; }
+        .phase-6 { border-left-color: #ef4444; }
+        .phase-7 { border-left-color: #06b6d4; }
+        .phase-8 { border-left-color: #84cc16; }
+        .phase-9 { border-left-color: #f97316; }
+        .phase-10 { border-left-color: #6366f1; }
+        .phase-11 { border-left-color: #14b8a6; }
+        .phase-12 { border-left-color: #a855f7; }
+        
+        .phase-number {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #6366f1;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .phase-icon {
+            font-size: 2rem;
+            margin-right: 12px;
+        }
+        
+        .phase-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0;
+        }
+        
+        .phase-touchpoint {
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .phase-content {
+            margin-bottom: 15px;
+        }
+        
+        .content-section {
+            margin-bottom: 12px;
+        }
+        
+        .content-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .content-text {
+            color: #374151;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .emotions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .emotion-tag {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .pain-points {
+            background: #fef2f2;
+            border-left: 3px solid #ef4444;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #991b1b;
+        }
+        
+        .opportunities {
+            background: #f0fdf4;
+            border-left: 3px solid #22c55e;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #166534;
+        }
+        
+        .kpi-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 40px;
+        }
+        
+        .kpi-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .kpi-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .kpi-metric {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .kpi-target {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+        
+        .bnpl-highlights {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #0ea5e9;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .bnpl-highlights h3 {
+            color: #0369a1;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .highlight-icon {
+            color: #0ea5e9;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+        
+        .highlight-text {
+            color: #0369a1;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 20px;
+            }
+            .journey-container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="journey-container">
+        <div class="header">
+            <h1>Everqlo E-commerce User Journey Map</h1>
+            <div class="subtitle">Buy Now, Pay Later (BNPL) Integration</div>
+        </div>
+        
+        <div class="journey-overview">
+            <div class="overview-item">
+                <h3>User Persona</h3>
+                <p>E-commerce shopper seeking flexible payment options</p>
+            </div>
+            <div class="overview-item">
+                <h3>Journey Duration</h3>
+                <p>15-30 minutes</p>
+            </div>
+            <div class="overview-item">
+                <h3>Primary Goal</h3>
+                <p>Complete purchase using BNPL payment option</p>
+            </div>
+            <div class="overview-item">
+                <h3>Scenario</h3>
+                <p>First-time BNPL user on Everqlo platform</p>
+            </div>
+        </div>
+        
+        <div class="bnpl-highlights">
+            <h3>🔑 Key BNPL Integration Features</h3>
+            <div class="highlight-grid">
+                <div class="highlight-item">
+                    <div class="highlight-icon">📱</div>
+                    <div class="highlight-text">SMS verification with 6-digit code entry</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">💰</div>
+                    <div class="highlight-text">Dynamic payment calculations throughout journey</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">⚡</div>
+                    <div class="highlight-text">Instant approval with 95% success rate</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🔄</div>
+                    <div class="highlight-text">Seamless provider integration and redirect</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">📅</div>
+                    <div class="highlight-text">Clear payment schedules with due dates</div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">📱</div>
+                    <div class="highlight-text">Mobile-responsive BNPL experience</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="journey-flow">
+            <!-- Phase 1: Awareness -->
+            <div class="phase-card phase-1">
+                <div class="phase-number">1</div>
+                <div class="phase-header">
+                    <div class="phase-icon">🏠</div>
+                    <h3 class="phase-title">AWARENESS</h3>
+                </div>
+                <div class="phase-touchpoint">Homepage/Landing Page</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Lands on Everqlo<br/>• Views BNPL promotions<br/>• Notices "4 payments of $X" messaging</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">😊 Curious</span>
+                            <span class="emotion-tag">😌 Interested</span>
+                            <span class="emotion-tag">🤔 Intrigued</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> May not understand BNPL, skeptical of "too good to be true"
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Clear BNPL value proposition, trust indicators, educational content
+                </div>
+            </div>
+            
+            <!-- Phase 2: Consideration -->
+            <div class="phase-card phase-2">
+                <div class="phase-number">2</div>
+                <div class="phase-header">
+                    <div class="phase-icon">🔍</div>
+                    <h3 class="phase-title">CONSIDERATION</h3>
+                </div>
+                <div class="phase-touchpoint">Product Catalog</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Browses products<br/>• Sees BNPL options on listings<br/>• Compares regular vs BNPL pricing</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">🤔 Evaluating</span>
+                            <span class="emotion-tag">😊 Engaged</span>
+                            <span class="emotion-tag">💭 Calculating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> Information overload, unclear BNPL terms
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Prominent BNPL display, clear payment breakdowns, "Learn More" links
+                </div>
+            </div>
+            
+            <!-- Phase 3: Evaluation -->
+            <div class="phase-card phase-3">
+                <div class="phase-number">3</div>
+                <div class="phase-header">
+                    <div class="phase-icon">📄</div>
+                    <h3 class="phase-title">EVALUATION</h3>
+                </div>
+                <div class="phase-touchpoint">Product Detail Page</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Reviews product details<br/>• Examines BNPL payment schedule<br/>• Selects variants (size, color)</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">😌 Confident</span>
+                            <span class="emotion-tag">🎯 Focused</span>
+                            <span class="emotion-tag">💰 Cost-conscious</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> Complex BNPL terms, hidden fees concern
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Transparent pricing, simple terms explanation, no hidden fees messaging
+                </div>
+            </div>
+            
+            <!-- Phase 4: Intent -->
+            <div class="phase-card phase-4">
+                <div class="phase-number">4</div>
+                <div class="phase-header">
+                    <div class="phase-icon">🛒</div>
+                    <h3 class="phase-title">INTENT</h3>
+                </div>
+                <div class="phase-touchpoint">Shopping Cart</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Adds items to cart<br/>• Reviews total with BNPL<br/>• Sees updated payment schedule</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">😀 Excited</span>
+                            <span class="emotion-tag">✅ Decisive</span>
+                            <span class="emotion-tag">📊 Planning</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> Cart abandonment risk, payment confusion
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Dynamic BNPL calculations, clear total breakdown, limited-time offers
+                </div>
+            </div>
+            
+            <!-- Phase 5: Payment -->
+            <div class="phase-card phase-5">
+                <div class="phase-number">5</div>
+                <div class="phase-header">
+                    <div class="phase-icon">💳</div>
+                    <h3 class="phase-title">PAYMENT</h3>
+                </div>
+                <div class="phase-touchpoint">Checkout - Payment Selection</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Enters shipping info<br/>• Selects payment method<br/>• Chooses BNPL option</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">🎯 Determined</span>
+                            <span class="emotion-tag">😊 Optimistic</span>
+                            <span class="emotion-tag">⚡ Ready</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> Form friction, payment method confusion
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Streamlined checkout, BNPL prominence, guest checkout option
+                </div>
+            </div>
+            
+            <!-- Phase 6: Authentication -->
+            <div class="phase-card phase-6">
+                <div class="phase-number">6</div>
+                <div class="phase-header">
+                    <div class="phase-icon">🔐</div>
+                    <h3 class="phase-title">AUTHENTICATION</h3>
+                </div>
+                <div class="phase-touchpoint">BNPL Provider Platform</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Fills registration form<br/>• Provides personal details<br/>• Agrees to terms</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">😰 Slight anxiety</span>
+                            <span class="emotion-tag">🤞 Hopeful</span>
+                            <span class="emotion-tag">⏳ Waiting</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> Form completion time, data privacy concerns, approval uncertainty
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Pre-filled data, privacy assurance, quick approval messaging
+                </div>
+            </div>
+            
+            <!-- Phase 7: Verification -->
+            <div class="phase-card phase-7">
+                <div class="phase-number">7</div>
+                <div class="phase-header">
+                    <div class="phase-icon">📱</div>
+                    <h3 class="phase-title">VERIFICATION</h3>
+                </div>
+                <div class="phase-touchpoint">SMS + BNPL Platform</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Receives SMS with 6-digit code<br/>• Enters verification code<br/>• Submits for validation</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">📱 Following process</span>
+                            <span class="emotion-tag">⏰ Waiting for SMS</span>
+                            <span class="emotion-tag">🔢 Entering code</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> SMS delays, code entry errors, multiple attempts
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Clear instructions, resend code option, error handling
+                </div>
+            </div>
+            
+            <!-- Phase 8: Approval -->
+            <div class="phase-card phase-8">
+                <div class="phase-number">8</div>
+                <div class="phase-header">
+                    <div class="phase-icon">✅</div>
+                    <h3 class="phase-title">APPROVAL</h3>
+                </div>
+                <div class="phase-touchpoint">BNPL Provider Platform</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Reviews instant decision<br/>• Selects payment plan<br/>• Authorizes first payment</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">😌 Relief</span>
+                            <span class="emotion-tag">🎉 Excitement</span>
+                            <span class="emotion-tag">✅ Confident</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> Potential rejection, payment terms confusion, authorization hesitation
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Instant approval, clear payment schedule, multiple plan options
+                </div>
+            </div>
+            
+            <!-- Phase 9: Return -->
+            <div class="phase-card phase-9">
+                <div class="phase-number">9</div>
+                <div class="phase-header">
+                    <div class="phase-icon">↩️</div>
+                    <h3 class="phase-title">RETURN</h3>
+                </div>
+                <div class="phase-touchpoint">Everqlo Checkout</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Auto-redirected to Everqlo<br/>• Reviews final order summary<br/>• Places final order</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">✅ Accomplished</span>
+                            <span class="emotion-tag">😊 Satisfied</span>
+                            <span class="emotion-tag">🎯 Completing goal</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> Redirect delays, lost session data, final confirmation anxiety
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Seamless redirect, order summary clarity, confirmation assurance
+                </div>
+            </div>
+            
+            <!-- Phase 10: Confirmation -->
+            <div class="phase-card phase-10">
+                <div class="phase-number">10</div>
+                <div class="phase-header">
+                    <div class="phase-icon">📧</div>
+                    <h3 class="phase-title">CONFIRMATION</h3>
+                </div>
+                <div class="phase-touchpoint">Email/SMS Notifications</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Receives order confirmation<br/>• Gets BNPL payment schedule<br/>• Sets payment reminders</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">📧 Informed</span>
+                            <span class="emotion-tag">😊 Prepared</span>
+                            <span class="emotion-tag">✅ Organized</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> Information overload, email clutter, forgetting payment dates
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Clear communication, calendar integration, payment reminders
+                </div>
+            </div>
+            
+            <!-- Phase 11: Management -->
+            <div class="phase-card phase-11">
+                <div class="phase-number">11</div>
+                <div class="phase-header">
+                    <div class="phase-icon">💰</div>
+                    <h3 class="phase-title">MANAGEMENT</h3>
+                </div>
+                <div class="phase-touchpoint">BNPL App/Website</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Receives payment reminders<br/>• Makes scheduled payments<br/>• Tracks payment progress</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">💳 Responsible</span>
+                            <span class="emotion-tag">📊 In control</span>
+                            <span class="emotion-tag">⏰ Mindful</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> Multiple BNPL accounts, payment date confusion, late payment fees
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Unified dashboard, smart reminders, easy payment options
+                </div>
+            </div>
+            
+            <!-- Phase 12: Fulfillment -->
+            <div class="phase-card phase-12">
+                <div class="phase-number">12</div>
+                <div class="phase-header">
+                    <div class="phase-icon">📦</div>
+                    <h3 class="phase-title">FULFILLMENT</h3>
+                </div>
+                <div class="phase-touchpoint">Shipping/Delivery</div>
+                <div class="phase-content">
+                    <div class="content-section">
+                        <div class="content-label">User Actions</div>
+                        <div class="content-text">• Tracks order shipment<br/>• Continues BNPL payments<br/>• Enjoys purchased product</div>
+                    </div>
+                    <div class="content-section">
+                        <div class="content-label">Emotions</div>
+                        <div class="emotions">
+                            <span class="emotion-tag">📦 Anticipating</span>
+                            <span class="emotion-tag">😊 Satisfied</span>
+                            <span class="emotion-tag">🔄 Repeating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pain-points">
+                    <strong>Pain Points:</strong> Delivery delays, product issues, payment continues regardless
+                </div>
+                <div class="opportunities">
+                    <strong>Opportunities:</strong> Proactive communication, quality assurance, customer support
+                </div>
+            </div>
+        </div>
+        
+        <div class="kpi-section">
+            <h2>📊 Key Performance Indicators</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-metric">BNPL Conversion Rate</div>
+                    <div class="kpi-target">+25%</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-metric">Average Order Value</div>
+                    <div class="kpi-target">+30%</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-metric">Cart Abandonment Rate</div>
+                    <div class="kpi-target">-15%</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-metric">Customer Satisfaction</div>
+                    <div class="kpi-target">4.5/5★</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-metric">BNPL Approval Rate</div>
+                    <div class="kpi-target">>85%</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-metric">Payment Completion Rate</div>
+                    <div class="kpi-target">>95%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
